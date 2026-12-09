@@ -17,10 +17,9 @@ npm run serve      # http://localhost:8080 (python3 http.server)
 
 Демо-версія: **https://nevnineug.github.io/englishouse/**
 
-Settings → Pages → *Deploy from a branch* → гілка з сайтом. Працюють обидва варіанти папки:
+Сайт публікує GitHub Actions (`.github/workflows/static.yml`): після кожного push у гілку на Pages завантажується лише папка `docs/`, тому адреси чисті, наприклад `…/englishouse/online-for-adults/`. У Settings → Pages має бути вибрано *Source: GitHub Actions*.
 
-- **`/docs`** (рекомендовано): чисті адреси, наприклад `…/englishouse/online-for-adults/`;
-- **`/ (root)`**: `index.html` у корені перенаправляє на `docs/`, а кореневий `404.html` переводить старі адреси (`…/englishouse/price/`) у `…/englishouse/docs/price/`. `.nojekyll` вимикає обробку Jekyll.
+Якщо колись перейдете на *Deploy from a branch*, виберіть папку **`/docs`**. Для варіанта `/ (root)` теж є запасний механізм: `index.html` у корені перенаправляє на `docs/`, кореневий `404.html` переводить старі адреси в `docs/…`, а `.nojekyll` вимикає обробку Jekyll.
 
 Усі посилання відносні, тому сайт працює і на GitHub Pages, і на власному домені. `404.html` сам визначає базову адресу. Після змін у `src/` потрібно запустити `npm run build` і закомітити `docs/`.
 
