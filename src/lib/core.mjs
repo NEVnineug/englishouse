@@ -7,7 +7,8 @@ const IMG = JSON.parse(readFileSync(new URL('../data/imgsize.json', import.meta.
 export const S = { path: '', prefix: './', built: new Set(), uid: 0 };
 export function setPage(path) {
   S.path = path;
-  const depth = path.split('/').filter(Boolean).length;
+  const segs = path.split('/').filter(Boolean);
+  const depth = segs.length - (/\.html$/.test(path) ? 1 : 0); // a file like 404.html sits in its folder, not below it
   S.prefix = depth ? '../'.repeat(depth) : './';
   S.uid = 0;
 }
@@ -172,7 +173,7 @@ export function documentHtml({ title, description, path, body, schema = [], ogIm
   return `<!doctype html>
 <html lang="uk" class="no-js">
 <head>
-<meta charset="utf-8">${path === '404.html' ? `\n<script>(function(){var s=location.pathname.split('/')[1];var b=/github\\.io$/.test(location.hostname)&&s?'/'+s+'/':'/';document.write('<base href="'+b+'">');})();</script>` : ''}
+<meta charset="utf-8">${path === '404.html' ? `\n<script>(function(){var p=location.pathname,i=p.indexOf('/docs/'),s=p.split('/')[1];var b=i>-1?p.slice(0,i+6):(/github\\.io$/.test(location.hostname)&&s?'/'+s+'/':'/');document.write('<base href="'+b+'">');})();</script>` : ''}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">

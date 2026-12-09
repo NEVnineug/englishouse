@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>EnglisHouse</title>
+<meta name="robots" content="noindex">
+<script>
+// GitHub Pages serves this repo from its root, while the built site lives in /docs.
+// Forward /<repo>/<page>/ to /<repo>/docs/<page>/; real misses go to the site's own 404.
+(function () {
+  var m = location.pathname.match(/^\/([^/]+)\/?(.*)$/);
+  var repo = m ? m[1] : '', rest = m ? m[2] : '';
+  var target = /^docs(\/|$)/.test(rest) ? '/' + repo + '/docs/404.html' : '/' + repo + '/docs/' + rest + location.search + location.hash;
+  location.replace(target);
+})();
+</script>
+</head>
+<body><p><a href="docs/">Перейти на сайт EnglisHouse</a></p></body>
+</html>

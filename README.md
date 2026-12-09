@@ -15,7 +15,14 @@ npm run serve      # http://localhost:8080 (python3 http.server)
 
 ## Деплой (GitHub Pages)
 
-Settings → Pages → *Deploy from a branch* → гілка з сайтом, папка **`/docs`**. Усі посилання відносні, тому сайт працює і на `username.github.io/englishouse/`, і на власному домені. `404.html` сам визначає базову адресу. Після змін у `src/` потрібно запустити `npm run build` і закомітити `docs/`.
+Демо-версія: **https://nevnineug.github.io/englishouse/**
+
+Settings → Pages → *Deploy from a branch* → гілка з сайтом. Працюють обидва варіанти папки:
+
+- **`/docs`** (рекомендовано): чисті адреси, наприклад `…/englishouse/online-for-adults/`;
+- **`/ (root)`**: `index.html` у корені перенаправляє на `docs/`, а кореневий `404.html` переводить старі адреси (`…/englishouse/price/`) у `…/englishouse/docs/price/`. `.nojekyll` вимикає обробку Jekyll.
+
+Усі посилання відносні, тому сайт працює і на GitHub Pages, і на власному домені. `404.html` сам визначає базову адресу. Після змін у `src/` потрібно запустити `npm run build` і закомітити `docs/`.
 
 ## Підключення форм (заявки)
 
