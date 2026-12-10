@@ -978,8 +978,3 @@ a.filter { display: inline-flex; align-items: center; }
 .banner--dark .btn--ghost { --fg: #fff; --bd: rgba(255, 255, 255, .35); }
 .banner--dark .btn--ghost:hover { --bd: #fff; --bg: rgba(255, 255, 255, .08); }
 .stages__tabs .tab[aria-selected="true"] .stages__n { opacity: 1; }
-
-/* compact eyebrow (home hero) */
-.eyebrow--sm { font-size: .6875rem; letter-spacing: .1em; gap: .45rem; }
-.eyebrow--sm::before { width: 16px; height: 10px; }
-@media (min-width: 900px) { .eyebrow--sm { font-size: .75rem; } }

@@ -7,7 +7,7 @@ function hero() {
   <div class="container">
     <div class="hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow eyebrow--sm">Онлайн-школа для всієї родини</p>
+        <p class="eyebrow">Онлайн-школа англійської для всієї родини</p>
         <h1 class="hero__title">Допомагаємо заговорити англійською <span class="en">since 2004</span></h1>
         <p class="lead">Онлайн-курси для дорослих, школярів і дітей від 3 років — індивідуально або в міні-групі 2–4 особи, з українським викладачем чи носієм мови. Почніть з безкоштовного демо-уроку: визначимо рівень і підберемо програму під вашу мету.</p>
         <div class="actions">${ctaBtn('Записатися на безкоштовний урок', { type: 'hero' }, 'btn btn--primary btn--lg')}<a class="tlink" href="${u('test/')}">${icon('test')}<span>Пройти тест рівня <small>~10 хв</small></span></a></div>
